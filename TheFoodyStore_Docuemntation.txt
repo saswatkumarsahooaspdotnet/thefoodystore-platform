@@ -1,0 +1,1194 @@
+FOODSPHERE PLATFORM
+Implementation, Installation, GitHub and Antigravity Project Guide
+Version: 1.0
+Date: 30 December 2026
+
+======================================================================
+0. PURPOSE AND HOW TO USE THIS DOCUMENT
+======================================================================
+
+This document is the project brief and implementation contract for Antigravity.
+Give this complete file to Antigravity as the primary project instruction.
+Ask it to read the entire document before creating or changing files.
+
+Project objective:
+Build FoodSphere, a portfolio-grade food ordering and delivery platform that
+demonstrates professional .NET backend engineering, Angular UI development,
+database integration, messaging, search, real-time updates, AI search, testing,
+documentation and GitHub collaboration.
+
+Important machine constraints:
+- Development machine is an office desktop with an Intel Core i3 2nd generation CPU.
+- Docker is NOT supported/available on this office desktop. Do not try to install
+  Docker, WSL2, Kubernetes, Linux containers or container-based services here.
+- Docker may be explored later on the user's home laptop, but it is outside the
+  office-PC setup instructions.
+- Keep the office-PC workload light. Do not run several databases or heavy
+  background services together.
+- Visual Studio 2026, VS Code, Angular CLI, Node.js and Microsoft SQL Server are
+  already installed. Do not reinstall them unless a version/installation check
+  proves it is necessary.
+- The user is new to GitHub workflows in VS Code and needs explicit, beginner-
+  friendly instructions for both Visual Studio and VS Code.
+- Antigravity will help write code. It must explain each implementation and
+  installation step rather than silently making large changes.
+
+Antigravity must:
+1. Read this document fully before implementation.
+2. Inspect the existing machine and repository before recommending installs.
+3. Ask before installing software, changing PATH, changing execution policy,
+   changing Git configuration, creating remote repositories, or deleting files.
+4. Never assume Docker is available on the office desktop.
+5. Never commit secrets, connection strings containing passwords, API keys,
+   OTPs, private certificates or production credentials.
+6. Work in small, reviewable steps. Explain files changed and why.
+7. Build and test one vertical feature at a time.
+8. Prefer simple, maintainable code over unnecessary patterns.
+9. Avoid creating all microservices at the beginning.
+10. Keep a running implementation checklist and update the README.
+
+======================================================================
+1. PRODUCT SUMMARY
+======================================================================
+
+Project name: FoodSphere
+Suggested repository name: foodsphere-platform
+
+Description:
+A responsive, multi-role food ordering and delivery platform inspired by
+common food-delivery workflows. It is an independent portfolio project and
+must not copy Swiggy branding, proprietary UI, source code or assets.
+
+User-facing applications:
+A. Customer experience
+B. Restaurant management portal
+C. Delivery partner portal
+D. Super-admin portal
+
+Initial release should be a modular application, not 12 separately deployed
+microservices. Design clear modules and boundaries so selected modules can
+later be extracted into independent services when infrastructure is available.
+
+Primary technology:
+- Frontend: Angular (use the installed compatible version; inspect first)
+- Backend: ASP.NET Core Web API on the installed .NET SDK (prefer .NET 10 if
+  installed and supported by the installed Visual Studio)
+- Relational database: Microsoft SQL Server (already installed)
+- ORM: Entity Framework Core
+- API documentation: OpenAPI/Swagger tooling compatible with target .NET
+- Source control: Git and GitHub
+- IDEs: Visual Studio 2026 and VS Code
+- UI: Angular, TypeScript, SCSS, CSS Grid/Flexbox, accessible custom components
+
+Optional technologies, introduced only when needed:
+- Redis: OTP expiry, caching and short-lived cart/session data
+- MongoDB: flexible menu documents
+- Elasticsearch: full-text and filtered food/restaurant search
+- RabbitMQ: background task messaging
+- Kafka: durable event streaming and replay
+- Cassandra: high-volume delivery-location history
+- Qdrant or another vector store: semantic search / recommendations
+- SignalR: real-time order and delivery updates
+- OpenTelemetry: traces and metrics
+- Serilog: structured application logs
+- xUnit: unit and integration tests
+- GitHub Actions: CI checks
+
+Do not install all optional technologies at once. On the office PC, prefer
+managed cloud free tiers or mock/adapters for optional infrastructure. Verify
+current provider quotas, free-tier expiry, payment-card requirements, data
+residency, inactivity suspension and network restrictions before using any
+provider. A free tier is not a production availability guarantee.
+
+======================================================================
+2. PRODUCT SCOPE AND FEATURES
+======================================================================
+
+2.1 Customer application
+MVP:
+- Browse restaurants.
+- View restaurant details, opening status and cuisine.
+- Browse menu categories and menu items.
+- View item description, price, image and availability.
+- Add/remove items and change quantities in cart.
+- Validate cart and prices on the server.
+- Place an order.
+- View order history and order details.
+- Track order status.
+- Manage profile and saved addresses.
+- Submit a rating/review after eligible completed orders.
+
+Later:
+- OTP login (only after a safe provider/OTP design is selected).
+- Search suggestions, spelling tolerance and filters.
+- Coupons and promotional campaigns.
+- Scheduled orders.
+- Group ordering.
+- Multilingual UI (English first; Odia/Hindi later).
+- AI natural-language food discovery.
+- Personalized recommendations.
+- PWA installability if it can be implemented without harming performance.
+
+2.2 Restaurant portal
+MVP:
+- Restaurant profile and branch details.
+- Menu category and item CRUD.
+- Price, availability and stock/out-of-stock controls.
+- View incoming orders.
+- Accept/reject orders with reason.
+- Update preparation and ready-for-pickup statuses.
+- Basic daily order and sales summary.
+
+Later:
+- Kitchen display board.
+- Preparation timers.
+- Staff roles.
+- Multi-branch support.
+- Sales and popular-item analytics.
+- Restaurant commission and settlement reports.
+
+2.3 Delivery partner portal
+MVP:
+- Partner profile.
+- Online/offline status.
+- View assigned delivery.
+- Accept assignment.
+- Update picked-up, on-the-way and delivered states.
+- Delivery history.
+
+Later:
+- Browser/device geolocation with explicit permission.
+- Live location updates using SignalR.
+- Map display and ETA.
+- Delivery OTP/proof.
+- Earnings and performance.
+
+Do not simulate real GPS or claim real-world delivery tracking unless the device
+has actually supplied location data. Provide a clearly labelled demo mode.
+
+2.4 Super-admin portal
+MVP:
+- Manage customers, restaurants and delivery partners.
+- View orders.
+- Activate/suspend restaurant accounts.
+- Manage cuisine/category master data.
+- View basic platform metrics.
+- Role-based access and audit trail for important admin actions.
+
+Later:
+- Commission configuration.
+- Coupons and campaigns.
+- Subscription plans.
+- Refund review.
+- Feature flags.
+- Service health dashboard.
+- Fraud/risk review queue.
+
+2.5 Engineering features
+- Server-side validation.
+- Role-based and resource-based authorization.
+- Pagination, sorting and filtering.
+- Consistent API error format.
+- API versioning only when needed.
+- Structured logs.
+- Health checks.
+- Unit and integration tests.
+- Database migrations.
+- Seed/demo data.
+- Audit logging.
+- Idempotent order/payment operations.
+- Outbox pattern when asynchronous events are introduced.
+- Retry/timeouts and safe failure handling.
+- Responsive and accessible UI.
+- Architecture Decision Records (ADRs).
+
+======================================================================
+3. UI / UX DESIGN REQUIREMENTS
+======================================================================
+
+The UI must look polished, modern, clean and professional. Avoid a generic
+admin-template appearance.
+
+Design direction:
+- Food marketplace with warm, appetising accent colour.
+- Neutral surfaces and readable text.
+- Consistent spacing and typography.
+- Rounded cards used consistently, not excessively.
+- Subtle borders and restrained shadows.
+- High-quality food imagery only from assets that may legally be used.
+- Light and dark themes if practical.
+- Clear empty, loading, error, success and offline states.
+- Responsive navigation.
+- Consistent buttons, inputs, badges, dialogs and toasts.
+
+Responsive layout targets:
+- 320–374 px: compact mobile.
+- 375–767 px: mobile.
+- 768–1023 px: tablet portrait.
+- 1024–1199 px: tablet landscape / compact desktop.
+- 1200–1599 px: desktop.
+- 1600 px and above: wide desktop with a sensible max content width.
+
+Do not rely only on fixed pixel widths. Use:
+- CSS Grid and Flexbox.
+- rem/em units.
+- clamp() for fluid typography and spacing.
+- responsive images with explicit dimensions/aspect ratios.
+- breakpoints based on layout needs.
+- touch targets around 44 CSS px where practical.
+- keyboard focus indicators.
+- semantic HTML and accessible labels.
+
+Role-specific layout:
+- Customer: mobile-first, bottom navigation on narrow screens, restaurant cards,
+  search, cart and order tracking.
+- Restaurant: desktop-first dashboard with responsive collapsible navigation,
+  order board and menu management.
+- Delivery: mobile-first, large status actions and clear delivery details.
+- Super admin: desktop-first analytics and tables, with tablet/mobile fallback.
+
+Animations:
+- Use CSS transitions for hover, focus, pressed and state changes.
+- Use short, subtle transitions (roughly 120–220 ms).
+- Use skeleton loading sparingly.
+- Use transform/opacity for animation where possible.
+- Respect prefers-reduced-motion.
+- Avoid continuous animations, particle effects, large parallax, video
+  backgrounds, animated gradients and heavy chart effects.
+- Avoid large animation libraries unless a specific interaction truly needs one.
+- Do not animate layout properties continuously.
+- Avoid auto-playing media.
+- Test on the actual i3 office PC and a narrow mobile viewport.
+- Performance is more important than decorative effects.
+
+Performance requirements:
+- Lazy-load routes and large feature modules.
+- Use OnPush/change-detection best practices where appropriate for the installed
+  Angular version.
+- Use Angular Signals for suitable local state and RxJS for streams/async work.
+- Avoid unnecessary subscriptions and memory leaks.
+- Use track/trackBy patterns for repeated lists as supported by the Angular
+  version.
+- Paginate long tables and lists.
+- Compress and correctly size images.
+- Avoid huge dashboard queries.
+- Do not load all menu items or all orders at once.
+- Avoid unnecessary polling; use SignalR only for features that need real-time.
+- Keep bundle size under review with Angular build output.
+- Do not add libraries without explaining their value and size impact.
+
+======================================================================
+4. SYSTEM ARCHITECTURE AND MODULE BOUNDARIES
+======================================================================
+
+Initial architecture: modular monolith with clear modules and boundaries.
+
+Suggested backend modules:
+- Identity and Access
+- Customer and Address
+- Restaurant
+- Menu
+- Search
+- Cart
+- Order
+- Payment (sandbox/mock first)
+- Delivery
+- Location
+- Notification
+- Recommendation
+- Administration
+
+Suggested solution layout (adapt after inspecting the repository):
+
+FoodSphere/
+  frontend/
+    customer-app/
+    restaurant-portal/
+    delivery-portal/
+    admin-portal/
+    shared-ui/                 (only if Angular workspace structure supports it)
+  backend/
+    FoodSphere.sln
+    FoodSphere.Api/
+    FoodSphere.Application/
+    FoodSphere.Domain/
+    FoodSphere.Infrastructure/
+    FoodSphere.Tests/
+  docs/
+    architecture/
+    decisions/
+    api/
+    database/
+    setup/
+    screenshots/
+  scripts/
+  .github/
+    workflows/
+  README.md
+  .gitignore
+  .editorconfig
+
+Do not create four Angular apps immediately if that causes needless complexity.
+Start with one Angular workspace and role-based feature areas. Extract separate
+apps only when deployment or user experience justifies it.
+
+Backend layering:
+- Domain: entities, value objects, domain rules; no EF/HTTP dependencies.
+- Application: use cases, DTOs, interfaces, validation.
+- Infrastructure: EF Core, SQL, external services, repositories/adapters.
+- API: controllers/endpoints, authentication, dependency injection and HTTP.
+Keep the architecture pragmatic. Do not create abstractions for every simple
+class or add generic repositories automatically.
+
+Service/database ownership:
+- Order module owns order data.
+- Payment module owns payment records.
+- Restaurant module owns restaurant profile data.
+- Menu module owns menu data.
+- Other modules use APIs/events rather than querying another module's tables.
+In the initial modular monolith, modules may share one SQL Server instance, but
+they must have clear ownership and avoid cross-module database shortcuts.
+
+======================================================================
+5. DATABASE PLAN
+======================================================================
+
+5.1 SQL Server is the primary database for the MVP.
+Suggested tables:
+- Users
+- Roles
+- UserRoles
+- Addresses
+- Restaurants
+- RestaurantBranches (later)
+- MenuCategories (if SQL-backed menu is selected)
+- Orders
+- OrderItems
+- Payments
+- Refunds
+- DeliveryPartners
+- DeliveryAssignments
+- Coupons
+- Reviews
+- AuditLogs
+- OutboxEvents (when outbox is implemented)
+
+Order records must preserve a price snapshot:
+- Item name at purchase time
+- Unit price at purchase time
+- Quantity
+- Selected variants/add-ons and their prices
+- Tax/fee/discount breakdown
+- Final amount
+Do not calculate old order totals from today's menu price.
+
+Use decimal types for money, never float/double.
+Use UTC timestamps in storage.
+Add appropriate foreign keys, unique constraints and indexes.
+Use EF Core migrations and explain how to create/apply/revert them.
+Do not run destructive migrations without a backup and explicit approval.
+
+5.2 MongoDB
+Use only if flexible menu documents provide a real benefit.
+A menu document may contain categories, items, variants and add-ons, but avoid
+unbounded giant documents. Explain document size, indexing and update patterns.
+If MongoDB is not configured, implement a menu repository adapter backed by
+SQL Server so the MVP remains runnable.
+
+5.3 Redis
+Use for short-lived OTP state, cache and possibly cart state.
+Use TTLs. Do not store permanent order/payment truth only in Redis.
+Hash OTPs where practical, limit attempts and requests, and prevent OTP reuse.
+For production, use a secure secret/OTP provider and do not log OTP values.
+If Redis is unavailable, use a development adapter or clearly documented
+fallback; never silently claim Redis is active.
+
+5.4 Elasticsearch
+Use for search indexing, not as the authoritative source of restaurant/menu data.
+Define how index documents are built and refreshed.
+Plan for eventual consistency and index rebuilds.
+If unavailable, provide SQL search fallback for MVP.
+
+5.5 Kafka and RabbitMQ
+Do not add both on day one.
+Start with an in-process event abstraction or one broker.
+Use RabbitMQ for task-oriented background work if selected.
+Use Kafka for durable event streams, replay and multiple consumers if selected.
+Explain topics/queues, consumer groups, retries, dead-letter handling and
+duplicate delivery.
+Consumers must be idempotent.
+
+5.6 Cassandra
+Optional advanced module for high-volume time-series-like location history.
+Do not install it on the office PC. Use a remote development cluster only if
+available and suitable, or create an adapter/mock for the portfolio demo.
+Do not claim Cassandra integration if the application is using an in-memory
+mock.
+
+5.7 Vector database
+Optional Qdrant integration for semantic food discovery.
+Explain embeddings, embedding model, vector dimensions, similarity metric,
+metadata filters and re-indexing.
+Do not send private customer data to an AI provider without a privacy review.
+If vector service is not configured, clearly label AI search as unavailable or
+provide a normal keyword search fallback.
+
+5.8 SignalR
+Use for live order status and delivery updates.
+Authenticate connections, authorize users to only their own order/partner groups,
+and validate that users cannot subscribe to arbitrary order IDs.
+Provide REST polling fallback for demo environments if SignalR is unavailable.
+
+======================================================================
+6. INSTALLATION AND MACHINE SETUP – OFFICE PC
+======================================================================
+
+First inspect before installing anything.
+
+Step 1: Open PowerShell and run:
+
+  dotnet --info
+  dotnet --list-sdks
+  node --version
+  npm --version
+  ng version
+  git --version
+  code --version
+
+For SQL Server, identify the installed edition/version through SSMS or SQL
+Server Configuration Manager. Do not expose passwords in terminal output.
+
+Step 2: Check Git.
+If Git is missing, install Git for Windows from:
+  https://git-scm.com/download/win
+
+If Git is already installed, do not reinstall it.
+
+Step 3: Configure Git identity (use the user's own details):
+
+  git config --global user.name "Your Name"
+  git config --global user.email "your-github-email@example.com"
+
+Check:
+
+  git config --global --list
+
+Use the same email as GitHub if desired. Do not put credentials or tokens in
+Git config.
+
+Step 4: GitHub account and authentication.
+- Create/sign in to GitHub at https://github.com/
+- Enable two-factor authentication.
+- Prefer Git Credential Manager/browser authentication or SSH.
+- Never paste a personal access token into source code, README, chat logs or
+  committed config.
+- Do not create a token unless a workflow genuinely requires it.
+- If using SSH, create a key with ssh-keygen, protect it with a passphrase,
+  add only the public .pub key to GitHub and never share the private key.
+- HTTPS with Git Credential Manager is usually simpler for a beginner.
+
+Step 5: VS Code.
+Install only if missing:
+  https://code.visualstudio.com/
+
+Recommended extensions:
+- C# Dev Kit (Microsoft) or the current Microsoft-supported C# tooling.
+- C# (Microsoft), if required by the selected C# extension setup.
+- Angular Language Service (Angular).
+- ESLint.
+- Prettier (only if the project adopts its formatting rules).
+- GitLens (optional; VS Code's built-in Source Control is sufficient).
+- EditorConfig support (often built in).
+- REST Client (optional) or use Postman.
+Do not install many overlapping extensions.
+
+Step 6: Visual Studio.
+Already installed. In Visual Studio Installer, inspect workloads rather than
+reinstalling:
+- ASP.NET and web development.
+- .NET desktop development only if needed for other work.
+Ensure the target .NET SDK is installed.
+Use Visual Studio's built-in Git tooling.
+
+Step 7: SQL Server tools.
+Already installed. Confirm:
+- SQL Server service is running.
+- SSMS can connect to the intended local instance.
+- A development database can be created.
+Do not expose SQL credentials.
+Use Windows Authentication locally if supported.
+
+Step 8: Angular environment.
+Already installed. Verify Node/Angular compatibility. Do not upgrade Node or
+Angular just because a newer version exists. Upgrade only after checking
+compatibility and making a branch/backup.
+
+Step 9: Optional local tools.
+- Postman: optional API client.
+- MongoDB Compass: optional GUI if MongoDB is actually used locally.
+- Redis Insight: optional GUI if Redis is actually used.
+Do not install local Elasticsearch, Kafka, Cassandra or multiple database
+servers on the i3 office PC. Prefer remote managed instances, adapters or
+defer these integrations.
+
+Docker:
+- Explicitly excluded on the office PC.
+- Do not attempt Docker Desktop, WSL2, Hyper-V or Kubernetes installation here.
+- Later, on the home laptop, Docker can be used after checking OS, virtualization,
+  RAM and hardware support.
+
+======================================================================
+7. GITHUB: BEGINNER WORKFLOW FOR ONE REPOSITORY
+======================================================================
+
+Important rule:
+Visual Studio and VS Code must work on the SAME local project folder and the
+SAME Git repository. Do not create two separate copies of the project.
+
+Recommended:
+1. Create one GitHub repository named foodsphere-platform.
+2. Clone it once to a local folder, for example:
+   C:\Projects\FoodSphere
+3. Open that same folder in VS Code and Visual Studio.
+4. Both IDEs will see the same .git folder and the same changes.
+5. Do not commit from two IDEs simultaneously. Finish one Git operation before
+   starting another.
+
+7.1 Create a GitHub repository
+- Sign in to GitHub.
+- Click New repository.
+- Name: foodsphere-platform.
+- Description: Responsive food delivery platform built with Angular and
+  ASP.NET Core, demonstrating modular architecture and distributed systems.
+- Choose Public for a portfolio repository, unless there is a reason to keep it
+  private.
+- Add a README and .gitignore only if the local clone workflow is planned
+  accordingly. Easiest beginner workflow: create README on GitHub, then clone.
+- Do not upload secrets or real customer data.
+
+7.2 Clone in VS Code
+- Open VS Code.
+- Open Command Palette (Ctrl+Shift+P).
+- Choose Git: Clone.
+- Paste the repository HTTPS URL.
+- Choose C:\Projects as the parent folder.
+- Open the cloned foodsphere-platform folder.
+- Trust the folder only if it is your own repository/source.
+
+Alternative terminal commands:
+
+  cd C:\Projects
+  git clone https://github.com/YOUR-USERNAME/foodsphere-platform.git
+  cd foodsphere-platform
+  code .
+
+7.3 Clone/open in Visual Studio
+- Open Visual Studio.
+- Select Clone a repository.
+- Paste the same GitHub repository URL.
+- Choose the same local folder if it is not already cloned.
+- If it is already cloned by VS Code, use File > Open > Project/Solution and
+  open the .sln from that existing folder.
+- Do not clone a second copy just because Visual Studio has a Clone button.
+
+7.4 Git concepts
+- Working tree: files changed on the computer.
+- Stage: select the changes to include in the next commit.
+- Commit: save a local snapshot with a message.
+- Push: upload local commits to GitHub.
+- Pull: download and integrate remote commits.
+- Fetch: check for remote commits without integrating them.
+- Branch: separate line of development.
+- Merge: combine branch changes.
+- .gitignore: files Git must not track.
+
+7.5 VS Code: stage, commit and push
+- Open the FoodSphere repository folder.
+- Click Source Control icon in the left sidebar.
+- Changed files appear under Changes.
+- Review each file's diff before staging.
+- Click + beside a file to stage it, or Stage All Changes when all changes
+  have been reviewed.
+- Enter a clear commit message, e.g.:
+  "feat(customer): add restaurant listing page"
+- Click Commit.
+- If asked to stage all changes, do so only after reviewing.
+- Click Sync Changes or use the ... menu > Push.
+- Confirm GitHub shows the commit.
+
+To unstage:
+- In Staged Changes, click the minus/Unstage control.
+To discard:
+- Use Discard Changes only after understanding that it removes local edits.
+  Never discard work blindly.
+
+7.6 Visual Studio: stage, commit and push
+- Open the same solution from the same cloned repository folder.
+- Open View > Git Changes (menu names may vary by Visual Studio version).
+- Review the Changes list and inspect diffs.
+- Stage selected files using the + control, or stage all after review.
+- Enter a commit message in the message box.
+- Choose Commit Staged (or the equivalent staged commit action).
+- Use Push to send commits to GitHub.
+- Pull/Fetched changes using the Git menu or Git Changes window.
+- Confirm the commit appears on GitHub.
+
+Visual Studio UI labels can vary by version. If the interface differs, use the
+Git Changes window and the built-in Git menu rather than guessing.
+
+7.7 Same repository from both IDEs
+Example:
+- Make Angular changes in VS Code.
+- Save files.
+- Open Visual Studio Git Changes: the same changed files should appear.
+- Stage, commit and push from Visual Studio.
+OR
+- Make C# changes in Visual Studio.
+- Save files.
+- Open VS Code Source Control: the same changed files should appear.
+- Stage, commit and push from VS Code.
+
+Never:
+- Maintain separate VS and VS Code project folders.
+- Run commit/push simultaneously in both IDEs.
+- edit the same file in both IDEs at the same time.
+- force push to main as a normal workflow.
+- commit bin/, obj/, node_modules/, dist/, .vs/, user-specific IDE files,
+  local database files, logs, secrets or environment files.
+
+7.8 Recommended branch workflow
+- main: stable, working code.
+- feature/restaurant-list: one feature.
+- feature/menu-management: another feature.
+- fix/cart-total: bug fix.
+
+Example:
+
+  git switch -c feature/restaurant-list
+  git status
+  git add .
+  git commit -m "feat(restaurant): add restaurant listing"
+  git push -u origin feature/restaurant-list
+
+Then create a Pull Request on GitHub, review it and merge it into main.
+For a solo portfolio project, pull requests still demonstrate professional
+workflow.
+
+7.9 Useful Git commands
+
+  git status
+  git branch
+  git switch -c feature/name
+  git add .
+  git add path/to/file
+  git diff
+  git diff --staged
+  git commit -m "type(scope): description"
+  git fetch
+  git pull
+  git push
+  git log --oneline --graph --decorate
+
+Before every commit:
+- Run git status.
+- Review git diff.
+- Check for secrets.
+- Ensure generated files are ignored.
+- Commit a small logical change.
+
+7.10 Commit message convention
+Use:
+  feat: add restaurant search
+  fix: correct cart quantity calculation
+  docs: add local setup instructions
+  test: add order service tests
+  refactor: separate menu validation
+  chore: update development tooling
+  perf: paginate restaurant results
+  style: improve responsive menu layout
+
+======================================================================
+8. .GITIGNORE AND SECRETS
+======================================================================
+
+Antigravity must create and review a .gitignore suitable for .NET, Visual
+Studio, VS Code, Node/Angular and local development.
+
+At minimum ignore:
+- **/bin/
+- **/obj/
+- .vs/
+- .vscode/*.log (do not ignore shared workspace settings blindly)
+- node_modules/
+- dist/
+- .angular/
+- coverage/
+- TestResults/
+- *.user
+- *.suo
+- *.log
+- .env
+- .env.*
+- appsettings.Local.json
+- local database files and backups
+- certificates/private keys
+- generated secrets
+
+Commit safe templates such as:
+- appsettings.Example.json
+- .env.example
+
+Templates must contain placeholders only, never real passwords or tokens.
+
+For .NET local secrets:
+- Use ASP.NET Core User Secrets for local development where appropriate.
+- Use environment variables or a secret manager in hosted environments.
+- Never commit secrets.json, user-secrets files, API tokens or connection strings
+  with real credentials.
+- Rotate any credential that is accidentally committed.
+- Git history can retain secrets even after deleting a file from the latest
+  commit.
+
+======================================================================
+9. IMPLEMENTATION PHASES – DO NOT SKIP AHEAD
+======================================================================
+
+Phase 0: Machine and Git readiness
+- Inspect installed versions.
+- Confirm Git.
+- Configure Git identity.
+- Create GitHub repository.
+- Clone once.
+- Open the same folder in both IDEs.
+- Verify a harmless README edit can be staged, committed and pushed.
+- Create .gitignore and initial documentation.
+
+Phase 1: UI shell and backend foundation
+- Create Angular workspace and responsive app shell.
+- Create ASP.NET Core solution and API.
+- Configure SQL Server connection using local secret configuration.
+- Add EF Core and first migration.
+- Add health endpoint and Swagger/OpenAPI.
+- Add consistent error handling and validation.
+- Add initial seed data.
+- Add tests and README instructions.
+
+Phase 2: Identity and customer
+- Registration/login for demo environment.
+- Password hashing using established ASP.NET Core Identity mechanisms.
+- JWT access tokens and refresh-token design.
+- Roles: Customer, RestaurantAdmin, DeliveryPartner, SuperAdmin.
+- Profile and address CRUD.
+- Authorization tests.
+Do not build insecure custom password hashing.
+
+Phase 3: Restaurant and menu
+- Restaurant listing/details.
+- Restaurant admin pages.
+- Menu categories/items/variants/add-ons.
+- Image upload abstraction.
+- Availability controls.
+- SQL-backed menu first; MongoDB adapter later if justified.
+
+Phase 4: Cart and order
+- Cart operations.
+- Server-side price calculation.
+- Validate restaurant status and item availability.
+- Order and item price snapshots.
+- SQL transaction.
+- Order status state machine.
+- Order history.
+- Idempotency for order submission.
+
+Phase 5: Search and cache
+- SQL search fallback first.
+- Add Redis cache with TTL and invalidation.
+- Add Elasticsearch adapter/indexing only after search use cases are tested.
+- Handle stale index data and reindexing.
+
+Phase 6: Payments and events
+- Payment gateway sandbox or mock provider.
+- Never store card details.
+- Payment idempotency.
+- Refund state machine.
+- Outbox table and background publisher.
+- Add RabbitMQ or Kafka only when the event flow is understood.
+- Idempotent consumers, retries and dead-letter handling.
+
+Phase 7: Restaurant operations and delivery
+- Restaurant accept/reject and preparation workflow.
+- Delivery assignment.
+- Partner status.
+- SignalR order updates.
+- Demo location mode first.
+- Real browser geolocation only with permission.
+- Cassandra only if location history scale justifies it.
+
+Phase 8: AI and recommendations
+- Start with normal keyword search.
+- Define food metadata and user preference model.
+- Generate embeddings with a selected provider/model.
+- Store/query vectors in Qdrant only when configured.
+- Add RAG assistant with grounded results.
+- Clearly disclose demo/AI limitations.
+
+Phase 9: Admin, reports and polish
+- Admin dashboards.
+- Pagination and filters.
+- Audit events.
+- Responsive charts with limited data.
+- Empty/loading/error states.
+- Accessibility review.
+- Performance review on office PC.
+
+Phase 10: CI and deployment
+- GitHub Actions: restore, build, test.
+- Publish frontend static build.
+- Deploy API to a compatible host.
+- Configure managed database connections.
+- Configure secrets outside Git.
+- Add health checks and logs.
+- Document free-tier limitations.
+- Add screenshots and demo credentials only for a safe seeded demo account.
+Do not publish real personal data or credentials.
+
+======================================================================
+10. HOSTING PLAN
+======================================================================
+
+The project must run locally without Docker.
+
+For an initial public portfolio demo:
+- Angular frontend: static hosting such as Cloudflare Pages or another suitable
+  static host.
+- ASP.NET Core API: a host that explicitly supports the selected .NET runtime
+  and required background/SignalR behaviour.
+- SQL Server: existing local instance for development; a hosted SQL Server
+  option only if a suitable plan is available.
+- MongoDB/Redis/Qdrant: managed free tiers only after checking current limits.
+- Elasticsearch/Kafka/RabbitMQ/Cassandra: initially local/optional or omitted
+  from public deployment. Do not claim they are live if only mocked.
+- Images: use an object-storage provider or image service with a suitable
+  free allowance.
+
+MonsterASP:
+- May be used for a simple ASP.NET Core demonstration if current plan/runtime,
+  storage, memory, database and deployment limitations fit.
+- Do not assume it can host Redis, MongoDB, Elasticsearch, Kafka, RabbitMQ or
+  Cassandra as server processes.
+- It is not the complete hosting solution for this architecture.
+- Verify current provider terms before deployment.
+- Do not place sensitive real customer information on a free demo host.
+
+Cloud providers change free tiers. Before selecting one, verify:
+1. Free allowance and duration.
+2. Whether a credit card is required.
+3. Sleep/idle suspension.
+4. Data storage and egress limits.
+5. Backup/restore availability.
+6. Region availability.
+7. Custom domain and HTTPS.
+8. Whether background workers and WebSockets/SignalR are supported.
+9. Whether the plan permits portfolio/public demo use.
+
+======================================================================
+11. TESTING AND QUALITY
+======================================================================
+
+Required tests:
+- Domain unit tests.
+- Application service tests.
+- API integration tests.
+- Authorization tests.
+- Validation tests.
+- Order total and price snapshot tests.
+- Duplicate order/idempotency tests.
+- Payment success/failure tests using a fake gateway.
+- Event consumer duplicate-delivery tests.
+- Angular component tests for key flows.
+- Responsive checks at mobile, tablet and desktop sizes.
+
+Load/performance:
+- Do not load-test a free public service without permission.
+- Use a small local test dataset.
+- Measure API response time and SQL query behaviour.
+- Paginate results.
+- Avoid claiming production-scale performance from a laptop demo.
+- Document test environment and limitations.
+
+======================================================================
+12. ANTIGRAVITY WORKING INSTRUCTIONS
+======================================================================
+
+Antigravity is the coding assistant. It must follow this workflow for every
+feature.
+
+Before coding:
+1. Read this document.
+2. Inspect repository tree and existing code.
+3. Inspect installed SDK/runtime versions.
+4. Identify the phase and feature.
+5. Explain the proposed design and files to be changed.
+6. Identify any software or service required.
+7. State whether the requirement can be completed with the current setup.
+8. Ask permission before installing tools or changing machine settings.
+
+During coding:
+1. Implement one small vertical slice.
+2. Keep naming consistent.
+3. Follow existing project conventions.
+4. Add validation, error handling and authorization.
+5. Add tests.
+6. Run build/tests where possible.
+7. Show exact commands to run.
+8. Explain expected output and common errors.
+9. Do not silently replace working files.
+10. Do not add packages without explaining purpose, version compatibility and
+    maintenance/performance implications.
+
+After coding:
+1. Summarize files created/changed.
+2. Explain the implementation.
+3. Explain how to run it locally.
+4. Explain how to test it in Swagger/Postman/browser.
+5. Explain database migration/seed steps.
+6. Explain how to stage, commit and push the change using VS Code.
+7. Also explain the equivalent Visual Studio Git Changes workflow when relevant.
+8. Update README and implementation checklist.
+9. State known limitations and next step.
+
+When adding a technology:
+- Explain what problem it solves.
+- Explain why existing SQL Server/.NET features are insufficient or less suitable.
+- Explain whether it is required now or optional.
+- Explain installation or cloud account setup step by step.
+- Explain local configuration and secret handling.
+- Explain how the application connects to it.
+- Explain how to verify it works.
+- Explain how to disable/fallback when unavailable.
+- Explain disk/RAM/network impact on this i3 PC.
+- Do not install it if it is too heavy for the current machine.
+
+Antigravity must not:
+- Install Docker on the office PC.
+- Assume the office PC has administrator privileges.
+- Attempt to bypass company security controls or device management.
+- Create cloud accounts or paid resources without user approval.
+- Run destructive database commands without approval.
+- commit secrets.
+- create fake integration claims.
+- generate enormous code dumps without explaining them.
+- introduce Kubernetes before Docker and a working deployment environment exist.
+- create all microservices before the MVP works.
+
+======================================================================
+13. HOW THE USER SHOULD ASK ANTIGRAVITY
+======================================================================
+
+Initial prompt:
+
+"Read FOODSPHERE_PROJECT_GUIDE.txt completely. Do not write code yet.
+First inspect my existing Windows development environment and repository.
+Remember that this is an office desktop with an Intel Core i3 2nd generation
+CPU and Docker is unavailable and must not be installed here. Visual Studio
+2026, VS Code, Angular, Node.js and SQL Server are already installed.
+Prepare a report of installed versions, missing prerequisites, disk/RAM
+considerations and the exact Phase 0 steps. Ask before installing or changing
+anything."
+
+After Phase 0:
+
+"Implement only Phase 1 from FOODSPHERE_PROJECT_GUIDE.txt. First show the
+proposed folder structure, packages, database design and files to be created.
+Keep the solution lightweight for my i3 PC. Do not use Docker. Explain each
+command and each important file. After implementation, build and test the
+solution, update the documentation and teach me how to stage, commit and push
+the changes from VS Code and Visual Studio to the same GitHub repository."
+
+For a new feature:
+
+"Implement [FEATURE NAME] according to FOODSPHERE_PROJECT_GUIDE.txt.
+Inspect existing code first. Explain the flow, database changes, API contracts,
+UI screens, validation, authorization, tests and performance impact before
+coding. Make only this feature's changes. Do not install additional tools
+without asking me. After coding, show how to run and test it and how to commit
+it to GitHub."
+
+For a technology integration:
+
+"Before integrating [TECHNOLOGY], explain what it does, why FoodSphere needs
+it, alternatives, current free/paid options, installation or cloud setup,
+resource requirements, configuration, code changes, security, testing and
+fallback behaviour. Remember Docker is unavailable on my office PC. Do not
+claim the integration works until it has been tested."
+
+======================================================================
+14. DEFINITION OF DONE
+======================================================================
+
+A feature is not complete merely because code was generated.
+
+It is complete only when:
+- The code builds.
+- Relevant tests pass.
+- The feature works in the browser/API.
+- Validation and authorization are implemented.
+- Loading, empty and error states exist.
+- Responsive layout is checked.
+- No secrets are committed.
+- Documentation is updated.
+- Git diff is reviewed.
+- The user understands how to run and test it.
+- A clear commit message is suggested.
+
+The overall project is portfolio-ready when:
+- Customer can browse, cart and place a demo order.
+- Restaurant can manage menu and process orders.
+- Delivery partner can update delivery status.
+- Admin can manage core platform entities.
+- The UI works on desktop, tablet and mobile.
+- Backend has tests and documented API contracts.
+- Database schema and architecture are documented.
+- GitHub history shows meaningful commits.
+- Deployment and limitations are documented.
+- Optional infrastructure integrations are accurately labelled as live,
+  local-only, mocked or planned.
+
+======================================================================
+15. FIRST ACTION CHECKLIST
+======================================================================
+
+Do these in order:
+
+[ ] Locate the existing project/work folder or choose C:\Projects.
+[ ] Check free SSD space.
+[ ] Run dotnet --info and dotnet --list-sdks.
+[ ] Run node --version, npm --version and ng version.
+[ ] Run git --version.
+[ ] Confirm SQL Server connection in SSMS.
+[ ] Sign in to GitHub in a browser.
+[ ] Configure Git name and email.
+[ ] Create foodsphere-platform repository.
+[ ] Clone it once to the local PC.
+[ ] Open that same folder in VS Code.
+[ ] Open the same folder/solution in Visual Studio when created.
+[ ] Test stage, commit and push with a README change.
+[ ] Add this guide to docs/FOODSPHERE_PROJECT_GUIDE.txt.
+[ ] Ask Antigravity to perform Phase 0 only.
+
+END OF DOCUMENT
+
+
+======================================================================
+16. ANTIGRAVITY PROJECT RULES AND OFFICIAL REFERENCES
+======================================================================
+
+16.1 Antigravity setup
+Use the official Google Antigravity documentation and install the official
+extension for the editor/workflow that is supported by the installed version.
+For VS Code, the current documentation describes installing the Google
+Antigravity extension from the VS Code Extensions view. Check the current
+requirements and publisher before installing.
+
+Official:
+- Getting started: https://antigravity.google/docs/getting-started/
+- Rules: https://antigravity.google/docs/rules/
+
+Create an AGENTS.md file in the repository root after cloning. Put the most
+important permanent rules there. Antigravity documentation describes AGENTS.md
+as a project-wide instruction file that can be automatically discovered.
+
+Suggested AGENTS.md content:
+
+# FoodSphere Workspace Rules
+
+- Read docs/FOODSPHERE_PROJECT_GUIDE.txt before making project changes.
+- This office PC is an Intel Core i3 2nd generation machine.
+- Docker, WSL2, Kubernetes and container-based services are prohibited on this
+  office PC. Do not attempt to install or enable them.
+- Visual Studio 2026, VS Code, Angular, Node.js and SQL Server are already
+  installed. Inspect versions before proposing installation or upgrades.
+- Keep development resource usage low. Run only the services required for the
+  current feature.
+- Do not install software, change machine settings, create paid cloud resources,
+  or perform destructive database operations without asking first.
+- Build a modular monolith first. Do not create independent microservices until
+  a real deployment/scaling need and an approved phase justify extraction.
+- Implement one small vertical feature at a time.
+- Explain the design, files changed, commands, tests and expected results.
+- Preserve existing user work. Inspect files before overwriting them.
+- Never commit secrets, passwords, tokens, private keys, personal data or real
+  customer data.
+- Use local development secrets or environment variables; commit only safe
+  example templates.
+- Use decimal for money and UTC timestamps for persisted times.
+- Validate all inputs on the server. Enforce authentication and authorization.
+- Add tests for business rules and important failure cases.
+- Check responsive layouts at mobile, tablet and desktop sizes.
+- Prefer CSS transitions and lightweight animations. Respect reduced motion.
+- Avoid large dependencies, heavy effects, unnecessary polling and unbounded
+  data loads.
+- Do not claim an external service is integrated unless it has been configured
+  and tested. Clearly label mocks and fallbacks.
+- Before finishing, run applicable build/tests, inspect git diff and update docs.
+- Do not commit or push unless the user explicitly asks or confirms.
+
+16.2 Git official references
+Use these official guides when teaching Git operations:
+- VS Code source control overview:
+  https://code.visualstudio.com/docs/sourcecontrol/overview
+- VS Code staging and committing:
+  https://code.visualstudio.com/docs/sourcecontrol/staging-commits
+- VS Code GitHub integration:
+  https://code.visualstudio.com/docs/sourcecontrol/github
+- VS Code clone, push, pull and remotes:
+  https://code.visualstudio.com/docs/sourcecontrol/repos-remotes
+- Visual Studio commit and staging:
+  https://learn.microsoft.com/en-us/visualstudio/version-control/git-make-commit
+
+Key clarification:
+VS Code and Visual Studio use the same underlying Git repository when both
+open the same local folder. VS Code's official documentation explains that
+its editor and command-line Git operate on the same repository. Therefore,
+there is no separate "VS Code GitHub copy" and "Visual Studio GitHub copy".
+Both IDEs display the same working tree, staging area, branches and commits.
+
+Git operation meanings:
+- Save: write the file to disk.
+- Stage: select the exact changes for the next commit.
+- Commit: create a local history snapshot.
+- Push: upload local commits to GitHub.
+- Pull: fetch and integrate remote changes.
+- Fetch: inspect remote changes without integrating them.
+Never teach the user that Commit automatically uploads to GitHub.
+
+16.3 Angular official references
+- Angular documentation: https://angular.dev/
+- Angular performance: https://angular.dev/best-practices/performance
+- Angular accessibility: https://angular.dev/best-practices/a11y
+Check version compatibility before adding libraries or changing Angular/Node.
+
+16.4 .NET official references
+- .NET documentation: https://learn.microsoft.com/dotnet/
+- ASP.NET Core: https://learn.microsoft.com/aspnet/core/
+- EF Core: https://learn.microsoft.com/ef/core/
+- ASP.NET Core security: https://learn.microsoft.com/aspnet/core/security/
+
+16.5 SQL Server references
+- SQL Server documentation: https://learn.microsoft.com/sql/sql-server/
+- EF Core SQL Server provider: https://learn.microsoft.com/ef/core/providers/sql-server/
+
+16.6 Resource and installation references
+- Git for Windows: https://git-scm.com/download/win
+- VS Code: https://code.visualstudio.com/
+- Visual Studio: https://visualstudio.microsoft.com/
+- Node.js: https://nodejs.org/
+- GitHub: https://github.com/
+- GitHub Docs: https://docs.github.com/
+
+Always prefer official documentation for install instructions. Installer screens,
+free-tier limits and product support change over time; check the current official
+page on the day of installation rather than relying on old screenshots or
+unverified blog posts.
+
+END OF ADDENDUM

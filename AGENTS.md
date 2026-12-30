@@ -1,0 +1,23 @@
+# FoodSphere Workspace Rules
+
+- Read `docs/FOODSPHERE_PROJECT_GUIDE.txt` before making project changes.
+- This office PC is an Intel Core i3 2nd generation machine.
+- Docker, WSL2, Kubernetes and container-based services are prohibited on this office PC. Do not attempt to install or enable them.
+- Visual Studio 2026, VS Code, Angular, Node.js and SQL Server are already installed. Inspect versions before proposing installation or upgrades.
+- Keep development resource usage low. Run only the services required for the current feature.
+- Do not install software, change machine settings, create paid cloud resources, or perform destructive database operations without asking first.
+- Build a modular monolith first. Do not create independent microservices until a real deployment/scaling need and an approved phase justify extraction.
+- Implement one small vertical feature at a time.
+- Explain the design, files changed, commands, tests and expected results.
+- Preserve existing user work. Inspect files before overwriting them.
+- Never commit secrets, passwords, tokens, private keys, personal data or real customer data.
+- Use ASP.NET Core User Secrets (including for SQL Server Authentication) or environment variables locally; commit only safe example templates (`appsettings.Example.json`, `.env.example`).
+- Use `decimal` for money and UTC timestamps for persisted times.
+- Validate all inputs on the server. Enforce authentication and authorization.
+- Add tests for business rules and important failure cases.
+- Check responsive layouts at mobile, tablet and desktop sizes.
+- Prefer CSS transitions and lightweight animations. Respect `prefers-reduced-motion`.
+- Avoid large dependencies, heavy effects, unnecessary polling and unbounded data loads.
+- Do not claim an external service is integrated unless it has been configured and tested. Clearly label mocks and fallbacks.
+- Before finishing, run applicable build/tests, inspect git diff and update docs.
+- Git/GitHub operations are handled via Visual Studio; do not commit or push unless the user explicitly asks or confirms.
