@@ -43,3 +43,4 @@ logs/
 Thumbs.db
 Desktop.ini
 .DS_Store
+/backend/thefoodystore.Api/appsettings.Example.json

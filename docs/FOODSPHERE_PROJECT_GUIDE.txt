@@ -1,3 +1,22 @@
+======================================================================
+ALIGNMENT NOTE (MASTER INSTRUCTIONS SUPERSEDING SECTIONS BELOW)
+======================================================================
+1. Git/GitHub: Managed directly via Visual Studio 2026's built-in GitHub
+   integration. Standalone Git installation is NOT required.
+2. Solution Naming: Backend projects use `thefoodystore` (`thefoodystore.slnx`,
+   `thefoodystore.Api`, `thefoodystore.Application`, `thefoodystore.Domain`,
+   `thefoodystore.Infrastructure`, `thefoodystore.Tests`).
+3. API Docs: Use Swagger (`Swashbuckle.AspNetCore`) only, without
+   `Microsoft.AspNetCore.OpenApi`.
+4. Docker & Kubernetes: Prohibited locally on the i3 office PC, but MANDATORY
+   to practise via GitHub Codespaces (primary) / Killercoda (backup) from the
+   office browser, and locally on the home laptop.
+5. Mandatory Stack & 20-Phase Roadmap: Redis, MongoDB, RabbitMQ, Kafka,
+   Elasticsearch, Cassandra, Qdrant, SignalR, Docker/Compose, Serilog,
+   OpenTelemetry, Grafana, GitHub Actions, and Kubernetes are all mandatory
+   milestones (see README.md and docs/learning-progress.md).
+======================================================================
+
 FOODSPHERE PLATFORM
 Implementation, Installation, GitHub and Antigravity Project Guide
 Version: 1.0

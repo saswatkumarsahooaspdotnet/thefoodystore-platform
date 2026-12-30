@@ -1,0 +1,6 @@
+@thefoodystore.Api_HostAddress = http://localhost:5208
+
+GET {{thefoodystore.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

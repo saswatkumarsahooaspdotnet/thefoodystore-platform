@@ -1,0 +1,143 @@
+.hero {
+  margin-bottom: 1.5rem;
+
+  h1 {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    margin: 0 0 0.4rem;
+    color: var(--text-primary);
+  }
+
+  p {
+    margin: 0 0 1rem;
+    color: var(--text-muted);
+  }
+}
+
+.search-bar {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 34rem;
+
+  input {
+    flex: 1;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font: inherit;
+    background: var(--surface);
+  }
+
+  button {
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 150ms ease;
+
+    &:hover {
+      opacity: 0.92;
+    }
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+
+  .desc {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    flex: 1;
+  }
+}
+
+.card-header,
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+}
+
+.cuisine {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.status {
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-weight: 600;
+
+  &.open {
+    background: #dcfce7;
+    color: #166534;
+  }
+}
+
+.card-footer {
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.state-box {
+  padding: 2rem;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  &.error {
+    border-color: #fecaca;
+    color: #991b1b;
+  }
+
+  button {
+    margin-top: 0.75rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}

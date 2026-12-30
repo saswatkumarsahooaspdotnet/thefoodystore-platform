@@ -1,0 +1,46 @@
+<section class="hero">
+  <h1>Fresh food, delivered fast</h1>
+  <p>Discover local kitchens across Bhubaneswar and Cuttack on FoodSphere.</p>
+
+  <form class="search-bar" (ngSubmit)="loadRestaurants()">
+    <label class="sr-only" for="restaurant-search">Search restaurants or cuisines</label>
+    <input
+      id="restaurant-search"
+      type="search"
+      name="search"
+      [(ngModel)]="searchTerm"
+      placeholder="Search restaurants, cuisines, or city..."
+    />
+    <button type="submit">Search</button>
+  </form>
+</section>
+
+@if (loading()) {
+  <div class="state-box" aria-live="polite">Loading restaurants...</div>
+} @else if (error()) {
+  <div class="state-box error" role="alert">
+    <p>{{ error() }}</p>
+    <button type="button" (click)="loadRestaurants()">Try again</button>
+  </div>
+} @else if (restaurants().length === 0) {
+  <div class="state-box">No restaurants matched your search.</div>
+} @else {
+  <div class="grid">
+    @for (r of restaurants(); track r.id) {
+      <article class="card">
+        <div class="card-header">
+          <span class="cuisine">{{ r.cuisineName }}</span>
+          <span class="status" [class.open]="r.isOpen">
+            {{ r.isOpen ? 'Open now' : 'Closed' }}
+          </span>
+        </div>
+        <h2>{{ r.name }}</h2>
+        <p class="desc">{{ r.description }}</p>
+        <div class="card-footer">
+          <span>{{ r.city }}</span>
+          <span>Min {{ r.minimumOrderAmount | currency:'INR':'symbol':'1.0-0' }}</span>
+        </div>
+      </article>
+    }
+  </div>
+}

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="../thefoodystore.Api/thefoodystore.Api.csproj" />
+  <Project Path="../thefoodystore.Application/thefoodystore.Application.csproj" />
+  <Project Path="../thefoodystore.Domain/thefoodystore.Domain.csproj" />
+  <Project Path="../thefoodystore.Infrastructure/thefoodystore.Infrastructure.csproj" />
+  <Project Path="../thefoodystore.Tests/thefoodystore.Tests.csproj" />
+</Solution>

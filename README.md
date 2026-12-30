@@ -1,41 +1,51 @@
-# FoodSphere Platform (`foodsphere-platform`)
+# FoodSphere Platform (`foodsphere-platform` / `thefoodystore`)
 
-A responsive, multi-role food ordering and delivery platform built with **Angular**, **ASP.NET Core Web API**, **Entity Framework Core**, and **Microsoft SQL Server**.
+A portfolio-grade, multi-role food ordering and delivery platform built with **Angular 22**, **ASP.NET Core (.NET 10)**, **Entity Framework Core**, **SQL Server**, and a full distributed systems & DevOps stack.
 
-> **Project Guide:** See [docs/FOODSPHERE_PROJECT_GUIDE.txt](docs/FOODSPHERE_PROJECT_GUIDE.txt) for full architecture, scope, and working rules.
+> **Docs:** [Project Guide](docs/FOODSPHERE_PROJECT_GUIDE.txt) | [Learning Progress & Tech Matrix](docs/learning-progress.md)
 
 ---
 
-## Architecture Overview
+## Architecture & Environment Strategy
 
-- **Initial Architecture:** Modular monolith with clear module boundaries (Customer, Restaurant, Menu, Cart, Order, Payment, Delivery, Administration).
-- **Frontend:** Angular (TypeScript, SCSS, CSS Grid/Flexbox).
-- **Backend:** ASP.NET Core Web API (.NET 10), Entity Framework Core, SQL Server.
-- **Local Development:** Runs natively on Windows without Docker. Secrets (such as SQL Server Authentication credentials) are stored in **ASP.NET Core User Secrets**, never committed to Git.
+- **Solution:** Modular monolith (`backend/thefoodystore/thefoodystore.slnx`) with clean layer boundaries (`Domain`, `Application`, `Infrastructure`, `Api`, `Tests`).
+- **Frontend:** Angular 22 workspace (`frontend/`, upcoming).
+- **Office PC (Intel Core i3 2nd Gen):** Runs `.NET 10`, `Angular 22`, and `SQL Server` natively. **No local Docker/WSL2/Kubernetes** on the office PC. Docker & Docker Compose are practised in the browser via **GitHub Codespaces** (primary) or **Killercoda** (backup).
+- **Home Laptop:** Used for local Docker Desktop, Docker Compose, and heavier container/Kubernetes labs against the same GitHub repository.
+- **Git & GitHub:** Managed directly through **Visual Studio 2026's built-in GitHub integration** (no separate Git installation required). Both Visual Studio and VS Code operate on `e:\TheFoodyStore`.
+- **Secrets:** Stored locally in **ASP.NET Core User Secrets** (including SQL Server Authentication). Never committed to Git.
 
 ---
 
 ## Verified Local Tooling
 
-- **.NET SDKs:** 9.0.314, 10.0.300, 11.0.101 (target: `.NET 10`)
+- **.NET SDKs:** 9.0.314, 10.0.300, 11.0.101 (target: `net10.0`)
 - **Node.js / npm:** v24.21.0 / 11.19.0
 - **Angular CLI:** 22.2.0
-- **IDEs:** Visual Studio 2026 (including Git/GitHub integration) & VS Code 1.145.3
+- **IDEs:** Visual Studio 2026 (with built-in Git/GitHub) & VS Code 1.145.3
 - **Database:** Microsoft SQL Server (local instance via SSMS)
 
 ---
 
-## Implementation Checklist
+## Implementation Roadmap (Phases 0–19)
 
-- [x] **Phase 0:** Machine & environment inspection, `.gitignore`, `AGENTS.md`, `README.md`, and `docs/FOODSPHERE_PROJECT_GUIDE.txt`
-- [ ] **Phase 0 (User Action):** Create & push `foodsphere-platform` repository to GitHub via Visual Studio
-- [ ] **Phase 1:** Angular workspace & responsive app shell + ASP.NET Core solution, EF Core, first migration, health endpoint, Swagger/OpenAPI, seed data, and tests
-- [ ] **Phase 2:** Identity, JWT auth, role-based access, customer profile & address CRUD
-- [ ] **Phase 3:** Restaurant & menu management (categories, items, variants, availability)
-- [ ] **Phase 4:** Cart & order placement with server-side price snapshots and idempotency
-- [ ] **Phase 5:** Search & caching (SQL search fallback first, Redis/Elasticsearch later)
-- [ ] **Phase 6:** Payments (sandbox/mock) & outbox/events
-- [ ] **Phase 7:** Restaurant order workflow, delivery partner portal & SignalR updates
-- [ ] **Phase 8:** AI search & recommendations
-- [ ] **Phase 9:** Super-admin portal, reports, accessibility & performance polish
-- [ ] **Phase 10:** CI/CD (GitHub Actions) & portfolio deployment
+- [x] **Phase 0:** Repository & environment audit, GitHub repo setup via Visual Studio, `.gitignore`, `AGENTS.md`, `README.md`, `docs/learning-progress.md`
+- [x] **Phase 1:** Project foundation (ASP.NET Core + Swagger + EF Core/SQL Server + xUnit + Angular 22 shell)
+- [ ] **Phase 2:** Authentication (Register, Login, JWT, Refresh Tokens, RBAC)
+- [ ] **Phase 3:** Customer & Restaurant management
+- [ ] **Phase 4:** Menu & Food management
+- [ ] **Phase 5:** Redis (caching, OTP storage, cart/transient state)
+- [ ] **Phase 6:** Cart & Checkout (order price snapshots, SQL transactions, idempotency)
+- [ ] **Phase 7:** MongoDB (flexible menu/document store)
+- [ ] **Phase 8:** RabbitMQ (background messaging & task processing)
+- [ ] **Phase 9:** Apache Kafka (durable event streaming)
+- [ ] **Phase 10:** Elasticsearch (full-text restaurant & food search)
+- [ ] **Phase 11:** Apache Cassandra (delivery location history)
+- [ ] **Phase 12:** Qdrant (vector search & AI recommendations)
+- [ ] **Phase 13:** SignalR (real-time order updates & delivery tracking)
+- [ ] **Phase 14:** Docker & Docker Compose (GitHub Codespaces in office + Docker Desktop at home)
+- [ ] **Phase 15:** Testing (unit, integration, API, Postman, performance/load, security)
+- [ ] **Phase 16:** Observability (Serilog, OpenTelemetry, Grafana)
+- [ ] **Phase 17:** GitHub Actions (CI/CD workflows)
+- [ ] **Phase 18:** Kubernetes (container orchestration lab)
+- [ ] **Phase 19:** Production readiness (security, reliability, backups, monitoring)

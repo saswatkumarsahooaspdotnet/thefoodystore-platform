@@ -1,23 +1,27 @@
-# FoodSphere Workspace Rules
+# FoodSphere (`thefoodystore`) Workspace Rules
 
-- Read `docs/FOODSPHERE_PROJECT_GUIDE.txt` before making project changes.
-- This office PC is an Intel Core i3 2nd generation machine.
-- Docker, WSL2, Kubernetes and container-based services are prohibited on this office PC. Do not attempt to install or enable them.
-- Visual Studio 2026, VS Code, Angular, Node.js and SQL Server are already installed. Inspect versions before proposing installation or upgrades.
-- Keep development resource usage low. Run only the services required for the current feature.
-- Do not install software, change machine settings, create paid cloud resources, or perform destructive database operations without asking first.
-- Build a modular monolith first. Do not create independent microservices until a real deployment/scaling need and an approved phase justify extraction.
-- Implement one small vertical feature at a time.
-- Explain the design, files changed, commands, tests and expected results.
-- Preserve existing user work. Inspect files before overwriting them.
-- Never commit secrets, passwords, tokens, private keys, personal data or real customer data.
-- Use ASP.NET Core User Secrets (including for SQL Server Authentication) or environment variables locally; commit only safe example templates (`appsettings.Example.json`, `.env.example`).
-- Use `decimal` for money and UTC timestamps for persisted times.
-- Validate all inputs on the server. Enforce authentication and authorization.
-- Add tests for business rules and important failure cases.
-- Check responsive layouts at mobile, tablet and desktop sizes.
-- Prefer CSS transitions and lightweight animations. Respect `prefers-reduced-motion`.
-- Avoid large dependencies, heavy effects, unnecessary polling and unbounded data loads.
-- Do not claim an external service is integrated unless it has been configured and tested. Clearly label mocks and fallbacks.
-- Before finishing, run applicable build/tests, inspect git diff and update docs.
-- Git/GitHub operations are handled via Visual Studio; do not commit or push unless the user explicitly asks or confirms.
+- Read `docs/FOODSPHERE_PROJECT_GUIDE.txt`, `README.md`, and `docs/learning-progress.md` before making project changes.
+- **Office PC (Intel Core i3 2nd Gen)**:
+  - Keep local resource usage low. Run only the services required for the current feature.
+  - Docker, Docker Engine, Docker Desktop, WSL2, Hyper-V, and Kubernetes are **prohibited locally on this office PC**. Do not attempt to install or enable them.
+  - Practise Docker and Docker Compose from the office using **GitHub Codespaces** (primary) or **Killercoda** (backup) in the browser.
+- **Home Laptop**:
+  - Docker Desktop, Docker Engine, Docker Compose, and Kubernetes labs may be run locally on the home laptop when hardware/OS compatibility is verified.
+- **Git & GitHub**:
+  - Git/GitHub operations are handled directly through **Visual Studio 2026's built-in GitHub integration**. Do not ask to install standalone Git.
+  - Both Visual Studio and VS Code must work on the same repository clone (`e:\TheFoodyStore`).
+  - Never commit or push unless the user explicitly asks or confirms.
+- **Environment & Tooling**:
+  - Visual Studio 2026, VS Code, Angular CLI 22.2.0, Node.js 24.21.0, .NET SDKs (9, 10, 11), and SQL Server / SSMS are already installed.
+  - Do not install software, change machine settings, create paid cloud resources, or perform destructive database operations without asking first.
+- **Architecture & Mandatory Stack**:
+  - Build a modular monolith (`thefoodystore.slnx`) first; extract services only when a justified phase requires it.
+  - Every mandatory technology (Angular 22, ASP.NET Core .NET 10, EF Core/SQL Server, Swagger/Swashbuckle, JWT/RBAC, Redis, MongoDB, RabbitMQ, Kafka, Elasticsearch, Cassandra, Qdrant, SignalR, Docker/Compose, xUnit, Serilog/OpenTelemetry/Grafana, GitHub Actions, Kubernetes) has a real implementation milestone. Temporary mocks must be clearly labelled and never treated as final integrations.
+  - Use `decimal` for money and UTC timestamps for persisted times.
+  - Validate all inputs on the server. Enforce authentication and authorization.
+  - Never commit secrets, passwords, tokens, private keys, personal data, or real customer data. Use **ASP.NET Core User Secrets** (including SQL Server Authentication) locally.
+- **Teaching & Workflow**:
+  - Implement one small vertical stage at a time, guiding the user through manual creation/learning when requested.
+  - Follow the 12-part teaching structure for new technologies/features.
+  - Check responsive layouts (mobile, tablet, desktop), prefer lightweight CSS transitions, and respect `prefers-reduced-motion`.
+  - Before finishing a stage, run applicable build/tests, review diff, and update docs (`README.md`, `docs/learning-progress.md`).
