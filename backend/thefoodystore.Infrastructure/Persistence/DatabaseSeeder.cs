@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using thefoodystore.Domain.Constants;
 using thefoodystore.Domain.Entities;
 
 namespace thefoodystore.Infrastructure.Persistence;
@@ -7,6 +8,15 @@ public static class DatabaseSeeder
 {
     public static async Task SeedAsync(AppDbContext db, CancellationToken cancellationToken = default)
     {
+        foreach (var roleName in RoleNames.All)
+        {
+            if (!await db.Roles.AnyAsync(r => r.Name == roleName, cancellationToken))
+            {
+                db.Roles.Add(new Role { Name = roleName });
+            }
+        }
+        await db.SaveChangesAsync(cancellationToken);
+
         if (await db.Cuisines.AnyAsync(cancellationToken))
         {
             return;

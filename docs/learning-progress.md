@@ -12,7 +12,7 @@
 | **SQL Server & EF Core** | Primary transactional DB | Completed (Phase 1) | Local SQL Server + User Secrets | `AppDbContext`, `InitialCreate` migration, `DatabaseSeeder` (4 cuisines, 4 restaurants) | `Update-Database` & `GET /api/Restaurants` |
 | **Swagger (Swashbuckle)** | API docs & interactive testing | Completed (Phase 1) | NuGet `Swashbuckle.AspNetCore` | Wired in `Program.cs` (Swagger only, no OpenAPI) | `/swagger` UI |
 | **Angular 22** | Multi-role responsive frontend | Completed (Phase 1) | Local Node 24 / Angular CLI 22 | `thefoodystore-web` workspace, responsive shell, lazy `RestaurantsPage` | `ng build` & `http://localhost:4200` |
-| **JWT & RBAC** | AuthN / AuthZ | Not started | User Secrets signing key | Register, Login, Roles, Route Guards (Phase 2) | Auth integration tests |
+| **JWT & RBAC** | AuthN / AuthZ | Completed (Phase 2) | User Secrets signing key | Register, Login, Refresh rotation, `PasswordHasher`, Roles, `authInterceptor`, `authGuard` | 5/5 `AuthServiceTests` + Swagger + Angular `/account` |
 | **Redis** | Cache, OTP, transient state | Not started | Managed free tier / Codespaces | Cache-aside & OTP TTL (Phase 5) | Cache hit/miss & TTL test |
 | **MongoDB** | Flexible menu documents | Not started | Managed free tier / Codespaces | Menu document repository (Phase 7) | CRUD & query test |
 | **RabbitMQ** | Background task queues | Not started | CloudAMQP / Codespaces | Order/email background jobs (Phase 8) | Publish & consume test |
@@ -22,7 +22,7 @@
 | **Qdrant** | Vector search & AI recs | Not started | Qdrant Cloud free / Codespaces | Dish embeddings & similarity (Phase 12) | Semantic query test |
 | **SignalR** | Real-time order & delivery | Not started | Built into ASP.NET Core + Angular | Order hub & live status UI (Phase 13) | Live multi-tab test |
 | **Docker & Compose** | Containerization | Not started | GitHub Codespaces / Home Laptop | Dockerfiles + `docker-compose.yml` (Phase 14) | `docker compose up` |
-| **xUnit & Testing** | Automated quality checks | Completed (Phase 1) | `thefoodystore.Tests` created | 3 `RestaurantReadServiceTests` (InMemory) | Visual Studio Test Explorer (3/3 passed) |
+| **xUnit & Testing** | Automated quality checks | Implementing (8 tests) | `thefoodystore.Tests` created | 3 `RestaurantReadServiceTests` + 5 `AuthServiceTests` | Visual Studio Test Explorer (8/8 passed) |
 | **Serilog / OTel / Grafana** | Logs, traces, metrics | Not started | Codespaces / Grafana Cloud free | Structured logs & dashboards (Phase 16) | Trace & metric check |
 | **GitHub Actions** | CI/CD automation | Not started | `.github/workflows/` on GitHub | Build, test, lint on push/PR (Phase 17) | Green GitHub Actions run |
 | **Kubernetes** | Container orchestration | Not started | Home laptop / Cloud lab | Deployments, Services, ConfigMaps (Phase 18) | `kubectl get pods` |
