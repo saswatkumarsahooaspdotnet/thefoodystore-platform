@@ -4,10 +4,13 @@
     <nav class="desktop-nav" aria-label="Primary">
       <a routerLink="/">Explore</a>
       @if (auth.isAuthenticated()) {
-        <a routerLink="/account">{{ auth.currentUser()?.fullName }}</a>
+      <a routerLink="/account">{{ auth.currentUser()?.fullName }}</a>
       } @else {
-        <a routerLink="/login">Sign in</a>
-        <a routerLink="/register">Register</a>
+      <a routerLink="/login">Sign in</a>
+      <a routerLink="/register">Register</a>
+      }
+      @if (auth.hasRole('RestaurantAdmin')) {
+      <a routerLink="/partner/restaurant">Partner</a>
       }
     </nav>
   </div>
@@ -20,8 +23,11 @@
 <nav class="mobile-nav" aria-label="Mobile Navigation">
   <a routerLink="/">Explore</a>
   @if (auth.isAuthenticated()) {
-    <a routerLink="/account">Account</a>
+  <a routerLink="/account">Account</a>
   } @else {
-    <a routerLink="/login">Sign in</a>
+  <a routerLink="/login">Sign in</a>
+  }
+  @if (auth.hasRole('RestaurantAdmin')) {
+  <a routerLink="/partner/restaurant">Partner</a>
   }
 </nav>

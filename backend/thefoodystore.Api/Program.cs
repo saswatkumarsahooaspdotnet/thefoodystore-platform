@@ -14,13 +14,13 @@ using thefoodystore.Infrastructure.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException(
-        "Connection string 'DefaultConnection' not found. Configure it in User Secrets.");
+    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found. Configure it in User Secrets.");
 
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(connectionString));
+builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString));
 
 builder.Services.AddScoped<IRestaurantReadService, RestaurantReadService>();
+builder.Services.AddScoped<IAddressService, AddressService>();
+builder.Services.AddScoped<IRestaurantManagementService, RestaurantManagementService>();
 
 builder.Services.Configure<JwtOptions>(builder.Configuration.GetSection(JwtOptions.SectionName));
 var jwtOptions = builder.Configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>()
@@ -76,8 +76,7 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
-builder.Services.AddHealthChecks()
-    .AddDbContextCheck<AppDbContext>("sqlserver");
+builder.Services.AddHealthChecks().AddDbContextCheck<AppDbContext>("sqlserver");
 
 var allowedOrigins = builder.Configuration
     .GetSection("Cors:AllowedOrigins")

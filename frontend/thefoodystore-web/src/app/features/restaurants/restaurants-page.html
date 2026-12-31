@@ -34,7 +34,7 @@
             {{ r.isOpen ? 'Open now' : 'Closed' }}
           </span>
         </div>
-        <h2>{{ r.name }}</h2>
+        <h2><a [routerLink]="['/restaurants', r.slug]">{{ r.name }}</a></h2>
         <p class="desc">{{ r.description }}</p>
         <div class="card-footer">
           <span>{{ r.city }}</span>

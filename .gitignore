@@ -38,6 +38,8 @@ secrets.json
 *.bak
 *.log
 logs/
+*.local.txt
+API_TESTING_GUIDE.local.txt
 
 # OS files
 Thumbs.db

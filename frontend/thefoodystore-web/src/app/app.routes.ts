@@ -1,11 +1,17 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
+import { roleGuard } from './core/guards/role.guard';
 
 export const routes: Routes = [
   {
     path: '',
     loadComponent: () =>
       import('./features/restaurants/restaurants-page').then((m) => m.RestaurantsPage),
+  },
+  {
+    path: 'restaurants/:slug',
+    loadComponent: () =>
+      import('./features/restaurants/restaurant-detail-page').then((m) => m.RestaurantDetailPage),
   },
   {
     path: 'login',
@@ -22,6 +28,12 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/auth/account-page').then((m) => m.AccountPage),
+  },
+  {
+    path: 'partner/restaurant',
+    canActivate: [roleGuard('RestaurantAdmin')],
+    loadComponent: () =>
+      import('./features/partner/partner-restaurant-page').then((m) => m.PartnerRestaurantPage),
   },
   { path: '**', redirectTo: '' },
 ];

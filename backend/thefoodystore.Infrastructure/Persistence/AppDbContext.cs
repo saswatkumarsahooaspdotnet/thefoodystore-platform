@@ -18,6 +18,8 @@ namespace thefoodystore.Infrastructure.Persistence
         public DbSet<Role> Roles => Set<Role>();
         public DbSet<UserRole> UserRoles => Set<UserRole>();
         public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+        public DbSet<Address> Addresses => Set<Address>();
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -47,6 +49,11 @@ namespace thefoodystore.Infrastructure.Persistence
                     .WithMany(c => c.Restaurants)
                     .HasForeignKey(r => r.CuisineId)
                     .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(r => r.OwnerUser)
+                    .WithMany()
+                    .HasForeignKey(r => r.OwnerUserId)
+                    .OnDelete(DeleteBehavior.SetNull);
             });
 
             modelBuilder.Entity<User>(entity =>
@@ -87,6 +94,19 @@ namespace thefoodystore.Infrastructure.Persistence
                 entity.HasOne(rt => rt.User)
                     .WithMany(u => u.RefreshTokens)
                     .HasForeignKey(rt => rt.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<Address>(entity =>
+            {
+                entity.HasKey(a => a.Id);
+                entity.Property(a => a.Label).IsRequired().HasMaxLength(50);
+                entity.Property(a => a.Line1).IsRequired().HasMaxLength(200);
+                entity.Property(a => a.City).IsRequired().HasMaxLength(80);
+                entity.Property(a => a.PostalCode).IsRequired().HasMaxLength(20);
+                entity.HasOne(a => a.User)
+                    .WithMany()
+                    .HasForeignKey(a => a.UserId)
                     .OnDelete(DeleteBehavior.Cascade);
             });
         }

@@ -1,13 +1,14 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { RestaurantSummary } from '../../core/models/restaurant.models';
 import { RestaurantService } from '../../core/services/restaurant.service';
 
 @Component({
   selector: 'app-restaurants-page',
   standalone: true,
-  imports: [CurrencyPipe, FormsModule],
+  imports: [CurrencyPipe, FormsModule, RouterLink],
   templateUrl: './restaurants-page.html',
   styleUrl: './restaurants-page.scss',
 })

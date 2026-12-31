@@ -32,7 +32,7 @@ A portfolio-grade, multi-role food ordering and delivery platform built with **A
 - [x] **Phase 0:** Repository & environment audit, GitHub repo setup via Visual Studio, `.gitignore`, `AGENTS.md`, `README.md`, `docs/learning-progress.md`
 - [x] **Phase 1:** Project foundation (ASP.NET Core + Swagger + EF Core/SQL Server + xUnit + Angular 22 shell)
 - [x] **Phase 2:** Authentication (Register, Login, JWT, Refresh Tokens, RBAC)
-- [ ] **Phase 3:** Customer & Restaurant management
+- [x] **Phase 3:** Customer & Restaurant management
 - [ ] **Phase 4:** Menu & Food management
 - [ ] **Phase 5:** Redis (caching, OTP storage, cart/transient state)
 - [ ] **Phase 6:** Cart & Checkout (order price snapshots, SQL transactions, idempotency)
