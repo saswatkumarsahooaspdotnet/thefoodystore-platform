@@ -11,7 +11,7 @@
 | **.NET 10 / ASP.NET Core** | Backend modular monolith API | Completed (Phase 1) | Local .NET 10 SDK (installed) | Solution & 5 projects, `Program.cs`, `RestaurantsController`, `/health`, `ProblemDetails` | `F5` & `/health` (`Healthy`) |
 | **SQL Server & EF Core** | Primary transactional DB | Completed (Phase 1) | Local SQL Server + User Secrets | `AppDbContext`, `InitialCreate` migration, `DatabaseSeeder` (4 cuisines, 4 restaurants) | `Update-Database` & `GET /api/Restaurants` |
 | **Swagger (Swashbuckle)** | API docs & interactive testing | Completed (Phase 1) | NuGet `Swashbuckle.AspNetCore` | Wired in `Program.cs` (Swagger only, no OpenAPI) | `/swagger` UI |
-| **Angular 22** | Multi-role responsive frontend | Completed (Phase 1–3) | Local Node 24 / Angular CLI 22 | Responsive shell, Auth UI, Saved Addresses, Restaurant Details, Partner Portal | `ng build` & browser verified |
+| **Angular 22** | Multi-role responsive frontend | Completed (Phase 1–4) | Local Node 24 / Angular CLI 22 | Responsive shell, Auth, Addresses, Restaurant Details + Menu, Partner Portal | `ng build` & browser verified |
 | **JWT & RBAC** | AuthN / AuthZ | Completed (Phase 2) | User Secrets signing key | Register, Login, Refresh rotation, `PasswordHasher`, Roles, `authInterceptor`, `authGuard` | 5/5 `AuthServiceTests` + Swagger + Angular `/account` |
 | **Redis** | Cache, OTP, transient state | Not started | Managed free tier / Codespaces | Cache-aside & OTP TTL (Phase 5) | Cache hit/miss & TTL test |
 | **MongoDB** | Flexible menu documents | Not started | Managed free tier / Codespaces | Menu document repository (Phase 7) | CRUD & query test |
@@ -22,7 +22,7 @@
 | **Qdrant** | Vector search & AI recs | Not started | Qdrant Cloud free / Codespaces | Dish embeddings & similarity (Phase 12) | Semantic query test |
 | **SignalR** | Real-time order & delivery | Not started | Built into ASP.NET Core + Angular | Order hub & live status UI (Phase 13) | Live multi-tab test |
 | **Docker & Compose** | Containerization | Not started | GitHub Codespaces / Home Laptop | Dockerfiles + `docker-compose.yml` (Phase 14) | `docker compose up` |
-| **xUnit & Testing** | Automated quality checks | Implementing (10 tests) | `thefoodystore.Tests` created | 3 Restaurant + 5 Auth + 2 Phase 3 Ownership tests | Visual Studio Test Explorer (10/10 passed) |
+| **xUnit & Testing** | Automated quality checks | Implementing (11 tests) | `thefoodystore.Tests` created | 3 Restaurant + 5 Auth + 2 Phase 3 + 1 Menu test | Visual Studio Test Explorer (11/11 passed) |
 | **Serilog / OTel / Grafana** | Logs, traces, metrics | Not started | Codespaces / Grafana Cloud free | Structured logs & dashboards (Phase 16) | Trace & metric check |
 | **GitHub Actions** | CI/CD automation | Not started | `.github/workflows/` on GitHub | Build, test, lint on push/PR (Phase 17) | Green GitHub Actions run |
 | **Kubernetes** | Container orchestration | Not started | Home laptop / Cloud lab | Deployments, Services, ConfigMaps (Phase 18) | `kubectl get pods` |

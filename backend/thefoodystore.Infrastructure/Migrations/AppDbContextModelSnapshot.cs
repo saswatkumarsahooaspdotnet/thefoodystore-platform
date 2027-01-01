@@ -104,6 +104,82 @@ namespace thefoodystore.Infrastructure.Migrations
                     b.ToTable("Cuisines");
                 });
 
+            modelBuilder.Entity("thefoodystore.Domain.Entities.MenuCategory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<int>("RestaurantId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RestaurantId");
+
+                    b.ToTable("MenuCategories");
+                });
+
+            modelBuilder.Entity("thefoodystore.Domain.Entities.MenuItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(400)
+                        .HasColumnType("nvarchar(400)");
+
+                    b.Property<bool>("IsAvailable")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsVegetarian")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("MenuCategoryId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MenuCategoryId");
+
+                    b.ToTable("MenuItems");
+                });
+
             modelBuilder.Entity("thefoodystore.Domain.Entities.RefreshToken", b =>
                 {
                     b.Property<Guid>("Id")
@@ -288,6 +364,28 @@ namespace thefoodystore.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("thefoodystore.Domain.Entities.MenuCategory", b =>
+                {
+                    b.HasOne("thefoodystore.Domain.Entities.Restaurant", "Restaurant")
+                        .WithMany()
+                        .HasForeignKey("RestaurantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Restaurant");
+                });
+
+            modelBuilder.Entity("thefoodystore.Domain.Entities.MenuItem", b =>
+                {
+                    b.HasOne("thefoodystore.Domain.Entities.MenuCategory", "MenuCategory")
+                        .WithMany("Items")
+                        .HasForeignKey("MenuCategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("MenuCategory");
+                });
+
             modelBuilder.Entity("thefoodystore.Domain.Entities.RefreshToken", b =>
                 {
                     b.HasOne("thefoodystore.Domain.Entities.User", "User")
@@ -339,6 +437,11 @@ namespace thefoodystore.Infrastructure.Migrations
             modelBuilder.Entity("thefoodystore.Domain.Entities.Cuisine", b =>
                 {
                     b.Navigation("Restaurants");
+                });
+
+            modelBuilder.Entity("thefoodystore.Domain.Entities.MenuCategory", b =>
+                {
+                    b.Navigation("Items");
                 });
 
             modelBuilder.Entity("thefoodystore.Domain.Entities.Role", b =>

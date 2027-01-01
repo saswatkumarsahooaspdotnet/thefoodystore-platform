@@ -19,7 +19,8 @@ namespace thefoodystore.Infrastructure.Persistence
         public DbSet<UserRole> UserRoles => Set<UserRole>();
         public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
         public DbSet<Address> Addresses => Set<Address>();
-
+        public DbSet<MenuCategory> MenuCategories => Set<MenuCategory>();
+        public DbSet<MenuItem> MenuItems => Set<MenuItem>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -107,6 +108,28 @@ namespace thefoodystore.Infrastructure.Persistence
                 entity.HasOne(a => a.User)
                     .WithMany()
                     .HasForeignKey(a => a.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<MenuCategory>(entity =>
+            {
+                entity.HasKey(c => c.Id);
+                entity.Property(c => c.Name).IsRequired().HasMaxLength(80);
+                entity.HasOne(c => c.Restaurant)
+                    .WithMany()
+                    .HasForeignKey(c => c.RestaurantId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<MenuItem>(entity =>
+            {
+                entity.HasKey(i => i.Id);
+                entity.Property(i => i.Name).IsRequired().HasMaxLength(120);
+                entity.Property(i => i.Description).HasMaxLength(400);
+                entity.Property(i => i.Price).HasPrecision(10, 2);
+                entity.HasOne(i => i.MenuCategory)
+                    .WithMany(c => c.Items)
+                    .HasForeignKey(i => i.MenuCategoryId)
                     .OnDelete(DeleteBehavior.Cascade);
             });
         }
