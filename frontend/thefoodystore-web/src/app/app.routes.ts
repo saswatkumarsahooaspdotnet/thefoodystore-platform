@@ -14,6 +14,18 @@ export const routes: Routes = [
       import('./features/restaurants/restaurant-detail-page').then((m) => m.RestaurantDetailPage),
   },
   {
+    path: 'cart',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/orders/cart-page').then((m) => m.CartPage),
+  },
+  {
+    path: 'orders',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/orders/orders-page').then((m) => m.OrdersPage),
+  },
+  {
     path: 'login',
     loadComponent: () =>
       import('./features/auth/login-page').then((m) => m.LoginPage),

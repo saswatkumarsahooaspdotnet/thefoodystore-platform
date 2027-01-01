@@ -21,6 +21,8 @@ namespace thefoodystore.Infrastructure.Persistence
         public DbSet<Address> Addresses => Set<Address>();
         public DbSet<MenuCategory> MenuCategories => Set<MenuCategory>();
         public DbSet<MenuItem> MenuItems => Set<MenuItem>();
+        public DbSet<Order> Orders => Set<Order>();
+        public DbSet<OrderItem> OrderItems => Set<OrderItem>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -130,6 +132,43 @@ namespace thefoodystore.Infrastructure.Persistence
                 entity.HasOne(i => i.MenuCategory)
                     .WithMany(c => c.Items)
                     .HasForeignKey(i => i.MenuCategoryId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<Order>(entity =>
+            {
+                entity.HasKey(o => o.Id);
+                entity.Property(o => o.IdempotencyKey).IsRequired().HasMaxLength(100);
+                entity.Property(o => o.DeliveryAddressSnapshot).IsRequired().HasMaxLength(400);
+                entity.Property(o => o.Status).IsRequired().HasMaxLength(40);
+                entity.Property(o => o.SubtotalAmount).HasPrecision(10, 2);
+                entity.Property(o => o.DeliveryFee).HasPrecision(10, 2);
+                entity.Property(o => o.TaxAmount).HasPrecision(10, 2);
+                entity.Property(o => o.TotalAmount).HasPrecision(10, 2);
+
+                entity.HasIndex(o => new { o.CustomerId, o.IdempotencyKey }).IsUnique();
+
+                entity.HasOne(o => o.Customer)
+                    .WithMany()
+                    .HasForeignKey(o => o.CustomerId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(o => o.Restaurant)
+                    .WithMany()
+                    .HasForeignKey(o => o.RestaurantId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<OrderItem>(entity =>
+            {
+                entity.HasKey(oi => oi.Id);
+                entity.Property(oi => oi.ItemNameSnapshot).IsRequired().HasMaxLength(120);
+                entity.Property(oi => oi.UnitPriceSnapshot).HasPrecision(10, 2);
+                entity.Property(oi => oi.LineTotal).HasPrecision(10, 2);
+
+                entity.HasOne(oi => oi.Order)
+                    .WithMany(o => o.Items)
+                    .HasForeignKey(oi => oi.OrderId)
                     .OnDelete(DeleteBehavior.Cascade);
             });
         }

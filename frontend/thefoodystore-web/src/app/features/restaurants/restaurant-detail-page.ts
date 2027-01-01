@@ -1,8 +1,9 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { MenuCategory } from '../../core/models/menu.models';
+import { MenuCategory, MenuItem } from '../../core/models/menu.models';
 import { RestaurantDetail } from '../../core/models/restaurant.models';
+import { CartService } from '../../core/services/cart.service';
 import { MenuService } from '../../core/services/menu.service';
 import { RestaurantService } from '../../core/services/restaurant.service';
 
@@ -58,8 +59,19 @@ import { RestaurantService } from '../../core/services/restaurant.service';
                         </div>
                         <p class="item-desc">{{ item.description }}</p>
                       </div>
-                      <div class="item-price">
-                        {{ item.price | currency:'INR':'symbol':'1.0-0' }}
+                      <div class="item-actions">
+                        <span class="item-price">{{ item.price | currency:'INR':'symbol':'1.0-0' }}</span>
+                        @if (item.isAvailable && restaurant()!.isOpen) {
+                          @if (cart.getQuantity(item.id) === 0) {
+                            <button type="button" class="add-btn" (click)="add(item)">Add</button>
+                          } @else {
+                            <div class="qty-box">
+                              <button type="button" (click)="cart.updateQuantity(item.id, -1)">-</button>
+                              <span>{{ cart.getQuantity(item.id) }}</span>
+                              <button type="button" (click)="add(item)">+</button>
+                            </div>
+                          }
+                        }
                       </div>
                     </article>
                   }
@@ -69,6 +81,13 @@ import { RestaurantService } from '../../core/services/restaurant.service';
           }
         }
       </section>
+
+      @if (cart.itemCount() > 0) {
+        <div class="cart-bar">
+          <span>{{ cart.itemCount() }} item(s) &middot; {{ cart.subtotal() | currency:'INR':'symbol':'1.0-0' }}</span>
+          <a routerLink="/cart" class="checkout-link">View Cart &rarr;</a>
+        </div>
+      }
     }
   `,
   styles: [`
@@ -89,7 +108,12 @@ import { RestaurantService } from '../../core/services/restaurant.service';
     .diet-badge.veg { background: #dcfce7; color: #166534; }
     .oos-badge { font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 999px; background: #f1f5f9; color: #475569; }
     .item-desc { margin: 0.35rem 0 0; color: var(--text-muted); font-size: 0.9rem; }
+    .item-actions { display: flex; align-items: center; gap: 0.75rem; }
     .item-price { font-weight: 700; white-space: nowrap; }
+    .add-btn, .qty-box button { min-height: 36px; min-width: 36px; padding: 0 0.85rem; border: 1px solid var(--accent); border-radius: 8px; background: var(--surface); color: var(--accent); font-weight: 700; cursor: pointer; }
+    .qty-box { display: flex; align-items: center; gap: 0.5rem; }
+    .cart-bar { margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: 12px; background: var(--accent); color: #fff; display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+    .checkout-link { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,0.5); padding: 0.4rem 0.85rem; border-radius: 8px; }
     .empty-cat, .state-box { color: var(--text-muted); }
   `],
 })
@@ -97,6 +121,7 @@ export class RestaurantDetailPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly restaurantService = inject(RestaurantService);
   private readonly menuService = inject(MenuService);
+  readonly cart = inject(CartService);
 
   readonly restaurant = signal<RestaurantDetail | null>(null);
   readonly menu = signal<MenuCategory[]>([]);
@@ -118,5 +143,11 @@ export class RestaurantDetailPage implements OnInit {
         this.loading.set(false);
       },
     });
+  }
+
+  add(item: MenuItem): void {
+    const r = this.restaurant();
+    if (!r) return;
+    this.cart.addItem(r.id, r.name, item);
   }
 }
