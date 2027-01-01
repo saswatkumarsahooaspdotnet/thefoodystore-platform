@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using MongoDB.Driver;
 using System.Text;
 using thefoodystore.Api.Configuration;
 using thefoodystore.Api.Services;
@@ -41,6 +42,15 @@ builder.Services.AddScoped<IAddressService, AddressService>();
 builder.Services.AddScoped<IRestaurantManagementService, RestaurantManagementService>();
 builder.Services.AddScoped<IMenuService, MenuService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
+builder.Services.Configure<MongoDbOptions>(builder.Configuration.GetSection(MongoDbOptions.SectionName));
+var mongoConnection = builder.Configuration["MongoDb:ConnectionString"];
+if (!string.IsNullOrWhiteSpace(mongoConnection))
+{
+    builder.Services.AddSingleton<IMongoClient>(_ => new MongoClient(mongoConnection));
+}
+builder.Services.AddScoped<IMenuProfileService, MongoMenuProfileService>();
+
+
 
 builder.Services.Configure<JwtOptions>(builder.Configuration.GetSection(JwtOptions.SectionName));
 var jwtOptions = builder.Configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>()

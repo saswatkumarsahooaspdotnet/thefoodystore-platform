@@ -14,7 +14,7 @@
 | **Angular 22** | Multi-role responsive frontend | Completed (Phase 1–6) | Local Node 24 / Angular CLI 22 | Responsive shell, Auth + OTP, Addresses, Menus, Cart, Checkout & Order History | `ng build` & browser verified |
 | **JWT & RBAC** | AuthN / AuthZ | Completed (Phase 2) | User Secrets signing key | Register, Login, Refresh rotation, `PasswordHasher`, Roles, `authInterceptor`, `authGuard` | 5/5 `AuthServiceTests` + Swagger + Angular `/account` |
 | **Redis** | Cache, OTP, transient state | Completed (Phase 5) | Redis Cloud 30 MB + User Secrets | Menu cache-aside + invalidation, hashed Email OTP w/ TTL, rate-limit cooldown | Redis Cloud + 12/12 tests + live email OTP |
-| **MongoDB** | Flexible menu documents | Not started | Managed free tier / Codespaces | Menu document repository (Phase 7) | CRUD & query test |
+| **MongoDB** | Flexible menu documents | Completed (Phase 7) | MongoDB Atlas M0 + User Secrets | Bounded `menu_item_profiles` collection, unique `MenuItemId` index, ownership check | Swagger + Atlas Data Explorer |
 | **RabbitMQ** | Background task queues | Not started | CloudAMQP / Codespaces | Order/email background jobs (Phase 8) | Publish & consume test |
 | **Apache Kafka** | Durable event streaming | Not started | Managed free tier / Codespaces | Order lifecycle event stream (Phase 9) | Producer/consumer replay |
 | **Elasticsearch** | Full-text search & filters | Not started | Elastic Cloud trial / Codespaces | Restaurant & dish indexing (Phase 10) | Search & relevance test |

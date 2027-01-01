@@ -36,7 +36,7 @@ A portfolio-grade, multi-role food ordering and delivery platform built with **A
 - [x] **Phase 4:** Menu & Food management
 - [x] **Phase 5:** Redis (caching, OTP storage, cart/transient state)
 - [x] **Phase 6:** Cart & Checkout (order price snapshots, SQL transactions, idempotency)
-- [ ] **Phase 7:** MongoDB (flexible menu/document store)
+- [x] **Phase 7:** MongoDB (flexible menu/document store)
 - [ ] **Phase 8:** RabbitMQ (background messaging & task processing)
 - [ ] **Phase 9:** Apache Kafka (durable event streaming)
 - [ ] **Phase 10:** Elasticsearch (full-text restaurant & food search)
