@@ -67,4 +67,22 @@ public class AuthController : ControllerBase
             ? Ok(result.Data)
             : StatusCode(result.StatusCode, new ProblemDetails { Title = result.ErrorMessage, Status = result.StatusCode });
     }
+
+    [HttpPost("verify-email")]
+    public async Task<IActionResult> VerifyEmail([FromBody] VerifyEmailRequest request, CancellationToken cancellationToken)
+    {
+        var result = await _authService.VerifyEmailAsync(request, cancellationToken);
+        return result.Succeeded
+            ? Ok(new { message = "Email verified successfully." })
+            : StatusCode(result.StatusCode, new ProblemDetails { Title = result.ErrorMessage, Status = result.StatusCode });
+    }
+
+    [HttpPost("resend-otp")]
+    public async Task<IActionResult> ResendOtp([FromBody] ResendOtpRequest request, CancellationToken cancellationToken)
+    {
+        var result = await _authService.ResendOtpAsync(request, cancellationToken);
+        return result.Succeeded
+            ? Ok(new { message = "OTP sent if account exists." })
+            : StatusCode(result.StatusCode, new ProblemDetails { Title = result.ErrorMessage, Status = result.StatusCode });
+    }
 }

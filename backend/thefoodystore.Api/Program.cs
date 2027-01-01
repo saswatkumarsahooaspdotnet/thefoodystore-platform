@@ -8,6 +8,7 @@ using thefoodystore.Api.Configuration;
 using thefoodystore.Api.Services;
 using thefoodystore.Application.Interfaces;
 using thefoodystore.Domain.Entities;
+using thefoodystore.Infrastructure.Configuration;
 using thefoodystore.Infrastructure.Persistence;
 using thefoodystore.Infrastructure.Services;
 
@@ -17,6 +18,23 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
     ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found. Configure it in User Secrets.");
 
 builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString));
+
+var redisConnection = builder.Configuration["Redis:ConnectionString"];
+if (!string.IsNullOrWhiteSpace(redisConnection))
+{
+    builder.Services.AddStackExchangeRedisCache(options =>
+    {
+        options.Configuration = redisConnection;
+        options.InstanceName = "foodsphere:";
+    });
+}
+else
+{
+    builder.Services.AddDistributedMemoryCache();
+}
+
+builder.Services.Configure<SmtpOptions>(builder.Configuration.GetSection(SmtpOptions.SectionName));
+builder.Services.AddScoped<IEmailSender, SmtpEmailSender>();
 
 builder.Services.AddScoped<IRestaurantReadService, RestaurantReadService>();
 builder.Services.AddScoped<IAddressService, AddressService>();

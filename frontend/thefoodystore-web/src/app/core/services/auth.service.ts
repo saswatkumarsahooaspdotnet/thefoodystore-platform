@@ -3,7 +3,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { AuthResponse, LoginRequest, RegisterRequest, UserProfile } from '../models/auth.models';
+import { AuthResponse, LoginRequest, RegisterRequest, UserProfile, VerifyEmailRequest } from '../models/auth.models';
 
 const ACCESS_TOKEN_KEY = 'fs_access_token';
 const REFRESH_TOKEN_KEY = 'fs_refresh_token';
@@ -29,6 +29,23 @@ export class AuthService {
     return this.http.post<AuthResponse>(`${this.baseUrl}/login`, payload).pipe(
       tap((res) => this.saveSession(res))
     );
+  }
+
+  verifyEmail(payload: VerifyEmailRequest): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${this.baseUrl}/verify-email`, payload).pipe(
+      tap(() => {
+        const current = this._user();
+        if (current) {
+          const updated = { ...current, isEmailVerified: true };
+          localStorage.setItem(USER_KEY, JSON.stringify(updated));
+          this._user.set(updated);
+        }
+      })
+    );
+  }
+
+  resendOtp(email: string): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${this.baseUrl}/resend-otp`, { email });
   }
 
   logout(): void {

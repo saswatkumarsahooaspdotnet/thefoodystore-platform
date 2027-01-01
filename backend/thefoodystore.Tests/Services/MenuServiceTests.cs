@@ -1,4 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Distributed;
+using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 using thefoodystore.Application.DTOs;
 using thefoodystore.Domain.Entities;
 using thefoodystore.Infrastructure.Persistence;
@@ -12,6 +16,9 @@ public class MenuServiceTests
         new DbContextOptionsBuilder<AppDbContext>()
             .UseInMemoryDatabase(Guid.NewGuid().ToString())
             .Options);
+
+    private static IDistributedCache CreateCache() =>
+        new MemoryDistributedCache(Options.Create(new MemoryDistributedCacheOptions()));
 
     [Fact]
     public async Task OwnerCanAddCategoryItemAndToggleAvailability_NonOwnerGetsForbidden()
@@ -36,7 +43,7 @@ public class MenuServiceTests
         db.Restaurants.Add(restaurant);
         await db.SaveChangesAsync();
 
-        var sut = new MenuService(db);
+        var sut = new MenuService(db, CreateCache(), NullLogger<MenuService>.Instance);
 
         var cat = await sut.CreateCategoryAsync(owner, restaurant.Id, new CreateMenuCategoryRequest("Starters", 1));
         Assert.True(cat.Succeeded);

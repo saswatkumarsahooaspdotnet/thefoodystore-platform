@@ -24,6 +24,11 @@ export const routes: Routes = [
       import('./features/auth/register-page').then((m) => m.RegisterPage),
   },
   {
+    path: 'verify-email',
+    loadComponent: () =>
+      import('./features/auth/verify-email-page').then((m) => m.VerifyEmailPage),
+  },
+  {
     path: 'account',
     canActivate: [authGuard],
     loadComponent: () =>

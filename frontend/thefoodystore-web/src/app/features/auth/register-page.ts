@@ -35,7 +35,7 @@ export class RegisterPage {
     this.error.set(null);
 
     this.auth.register(this.form.getRawValue()).subscribe({
-      next: () => this.router.navigateByUrl('/'),
+      next: (res) => this.router.navigate(['/verify-email'], { queryParams: { email: res.user.email } }),
       error: (err) => {
         this.error.set(err?.error?.title ?? 'Registration failed. Please check your details.');
         this.loading.set(false);
